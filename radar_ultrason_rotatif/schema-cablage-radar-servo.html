@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câblage du radar à servomoteur</title>
+<meta name="claude:search" content="Schéma de câblage d'un radar à ultrasons sur Arduino Mega 2560 avec un servomoteur SG90 et un capteur de distance HC-SR04. La page montre le schéma électrique fil par fil, la variante avec le module d'alimentation pour plaque d'essai et un tableau des connexions. Plan de montage, wiring diagram, schéma élec, servo, sonar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Idée : une fiche technique. Deux couleurs portent le sens : signaux / alimentation. */
+:root {
+  --fond: #f3f5f7;
+  --carte: #ffffff;
+  --encre: #1b2430;
+  --discret: #5d6875;
+  --trait: #c9d0d8;
+  --sig: #b4500a;   /* fils de signal : commande du servo, Trig, Echo */
+  --alim: #1a5ea8;  /* fils d'alimentation + et − */
+  --corps: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #12171d; --carte: #1a2129; --encre: #e6ebf0; --discret: #9aa6b3;
+    --trait: #36414d; --sig: #f0a25c; --alim: #7fb6f2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #12171d; --carte: #1a2129; --encre: #e6ebf0; --discret: #9aa6b3;
+  --trait: #36414d; --sig: #f0a25c; --alim: #7fb6f2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 28px 16px 48px;
+  background: var(--fond); color: var(--encre);
+  font: 16px/1.55 var(--corps);
+}
+main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.intro { color: var(--discret); }
+section { background: var(--carte); border: 1px solid var(--trait); border-radius: 8px; padding: 20px; }
+section > p { margin-bottom: 14px; }
+figure { margin: 0; }
+.defile { overflow-x: auto; }
+svg { display: block; max-width: 100%; height: auto; color: var(--encre); }
+.schema { min-width: 640px; }
+figcaption { margin-top: 12px; color: var(--discret); font-size: 0.92rem; max-width: 70ch; }
+.cle { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.cle.sig { background: var(--sig); } .cle.alim { background: var(--alim); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; font-size: 0.92rem; }
+
+/* Marques SVG */
+.bloc { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fil { fill: none; stroke-width: 2; }
+.fil.sig { stroke: var(--sig); } .fil.alim { stroke: var(--alim); }
+.axe { fill: var(--trait); stroke: currentColor; stroke-width: 1.5; }
+.t { font-family: var(--mono); font-size: 13px; fill: currentColor; }
+.t.g { font-weight: 600; }
+.t.p { font-size: 11px; fill: var(--discret); }
+.t.sig { fill: var(--sig); } .t.alim { fill: var(--alim); }
+.titre { font-family: var(--corps); font-size: 14px; font-weight: 600; fill: currentColor; }
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--trait); }
+th { font-size: 0.82rem; color: var(--discret); font-weight: 600; }
+td.m { font-family: var(--mono); }
+td.sig { color: var(--sig); } td.alim { color: var(--alim); }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 70ch; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Câblage du radar à servomoteur</h1>
+    <p class="intro">Arduino Mega 2560, servomoteur SG90, capteur à ultrasons HC-SR04, 3 fils mâle-mâle et 4 fils femelle-mâle. Le capteur est fixé sur le palonnier du servo, qui le fait pivoter de 0 à 180°.</p>
+  </header>
+
+  <section>
+    <h2>Schéma électrique</h2>
+    <div class="legende">
+      <span><span class="cle sig"></span>Signaux : commande du servo, Trig, Echo</span>
+      <span><span class="cle alim"></span>Alimentation</span>
+    </div>
+    <figure>
+      <div class="defile">
+      <svg class="schema" viewBox="0 0 760 410" role="img" aria-label="La broche 9 de la Mega va au fil orange du servomoteur SG90. Un 5 V et un GND de la Mega vont à son fil rouge et à son fil brun. Un autre 5 V et un autre GND de la Mega vont aux broches VCC et GND du capteur HC-SR04. La broche 6 va à Trig et la broche 7 à Echo.">
+        <text class="titre" x="130" y="20" text-anchor="middle">Arduino Mega 2560</text>
+        <rect class="bloc" x="60" y="30" width="140" height="360" rx="6"/>
+        <text class="titre" x="560" y="20" text-anchor="middle">Servomoteur SG90</text>
+        <rect class="bloc" x="440" y="30" width="240" height="140" rx="6"/>
+        <text class="titre" x="560" y="210" text-anchor="middle">Capteur HC-SR04</text>
+        <rect class="bloc" x="440" y="220" width="240" height="170" rx="6"/>
+
+        <!-- Servo : Mega 9, 5V, GND -> fils orange, rouge, brun -->
+        <g transform="translate(0,66)"><text class="t g" x="188" y="5" text-anchor="end">9</text><line class="fil sig" x1="200" y1="0" x2="440" y2="0"/><text class="t g sig" x="454" y="5">orange</text><text class="t p" x="514" y="5">signal</text><text class="t p" x="320" y="-7" text-anchor="middle">angle demandé →</text></g>
+        <g transform="translate(0,100)"><text class="t g" x="188" y="5" text-anchor="end">5V</text><line class="fil alim" x1="200" y1="0" x2="440" y2="0"/><text class="t g alim" x="454" y="5">rouge</text><text class="t p" x="514" y="5">+</text></g>
+        <g transform="translate(0,134)"><text class="t g" x="188" y="5" text-anchor="end">GND</text><line class="fil alim" x1="200" y1="0" x2="440" y2="0"/><text class="t g alim" x="454" y="5">brun</text><text class="t p" x="514" y="5">−</text></g>
+
+        <!-- Axe et palonnier du servo -->
+        <line class="bloc" x1="630" y1="88" x2="630" y2="52"/>
+        <circle class="axe" cx="630" cy="88" r="9"/>
+        <text class="t p" x="630" y="124" text-anchor="middle">axe → capteur</text>
+
+        <!-- Capteur : Mega 5V, 6, 7, GND -> VCC, Trig, Echo, GND -->
+        <g transform="translate(0,256)"><text class="t g" x="188" y="5" text-anchor="end">5V</text><line class="fil alim" x1="200" y1="0" x2="440" y2="0"/><text class="t g alim" x="454" y="5">VCC</text></g>
+        <g transform="translate(0,290)"><text class="t g" x="188" y="5" text-anchor="end">6</text><line class="fil sig" x1="200" y1="0" x2="440" y2="0"/><text class="t g sig" x="454" y="5">Trig</text><text class="t p" x="320" y="-7" text-anchor="middle">ordre de mesure →</text></g>
+        <g transform="translate(0,324)"><text class="t g" x="188" y="5" text-anchor="end">7</text><line class="fil sig" x1="200" y1="0" x2="440" y2="0"/><text class="t g sig" x="454" y="5">Echo</text><text class="t p" x="320" y="-7" text-anchor="middle">← retour de l'écho</text></g>
+        <g transform="translate(0,358)"><text class="t g" x="188" y="5" text-anchor="end">GND</text><line class="fil alim" x1="200" y1="0" x2="440" y2="0"/><text class="t g alim" x="454" y="5">GND</text></g>
+
+        <!-- Les deux « yeux » du capteur : émetteur et récepteur -->
+        <circle class="bloc" cx="630" cy="274" r="22"/>
+        <text class="t p" x="630" y="278" text-anchor="middle">T</text>
+        <circle class="bloc" cx="630" cy="338" r="22"/>
+        <text class="t p" x="630" y="342" text-anchor="middle">R</text>
+      </svg>
+      </div>
+      <figcaption>À gauche, le nom de la broche de la Mega. À droite, la couleur du fil du servo ou le nom imprimé sur le capteur. La Mega a plusieurs broches 5V et GND : le servo et le capteur prennent chacun les leurs. La prise du servo est femelle, d'où les fils mâle-mâle ; les fils femelle-mâle vont côté femelle sur le capteur.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Liste des connexions</h2>
+    <div class="defile">
+    <table>
+      <thead><tr><th>Broche Mega</th><th>Passe par</th><th>Arrive sur</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td class="m">9</td><td>fil mâle-mâle</td><td class="m">servo, fil orange</td><td class="sig">angle demandé</td></tr>
+        <tr><td class="m">5V</td><td>fil mâle-mâle</td><td class="m">servo, fil rouge</td><td class="alim">alimentation du servo</td></tr>
+        <tr><td class="m">GND</td><td>fil mâle-mâle</td><td class="m">servo, fil brun</td><td class="alim">masse du servo</td></tr>
+        <tr><td class="m">5V</td><td>fil femelle-mâle</td><td class="m">capteur VCC</td><td class="alim">alimentation du capteur</td></tr>
+        <tr><td class="m">6</td><td>fil femelle-mâle</td><td class="m">capteur Trig</td><td class="sig">ordre de mesure</td></tr>
+        <tr><td class="m">7</td><td>fil femelle-mâle</td><td class="m">capteur Echo</td><td class="sig">retour de l'écho</td></tr>
+        <tr><td class="m">GND</td><td>fil femelle-mâle</td><td class="m">capteur GND</td><td class="alim">masse du capteur</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

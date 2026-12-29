@@ -1,0 +1,3 @@
+# Carte et port par défaut utilisés par arduino-cli (compile / upload / monitor)
+default_fqbn: arduino:avr:mega
+default_port: COM9

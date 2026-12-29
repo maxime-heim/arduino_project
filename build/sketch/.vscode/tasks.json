@@ -1,0 +1,59 @@
+#line 1 "C:\\Users\\Maxim\\Documents\\Arduino\\Projet_Mega\\.vscode\\tasks.json"
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Arduino: Compiler",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe",
+      "args": [
+        "compile",
+        "--build-path",
+        "${workspaceFolder}\\build",
+        "${workspaceFolder}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Arduino: Téléverser",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe",
+      "args": [
+        "compile",
+        "--upload",
+        "--build-path",
+        "${workspaceFolder}\\build",
+        "${workspaceFolder}"
+      ],
+      "group": "test",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Arduino: Moniteur série",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe",
+      "args": [
+        "monitor",
+        "--config",
+        "baudrate=115200",
+        "${workspaceFolder}"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Arduino: Lister les cartes",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe",
+      "args": [
+        "board",
+        "list"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

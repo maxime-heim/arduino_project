@@ -1,0 +1,6 @@
+#line 1 "C:\\Users\\Maxim\\Documents\\Arduino\\Projet_Mega\\.vscode\\settings.json"
+{
+  "files.associations": { "*.ino": "cpp" },
+  "C_Cpp.intelliSenseEngine": "default",
+  "files.exclude": { "build": true }
+}

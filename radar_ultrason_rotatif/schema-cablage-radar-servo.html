@@ -66,6 +66,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--trait); }
 th { font-size: 0.82rem; color: var(--discret); font-weight: 600; }
 td.m { font-family: var(--mono); }
+a { color: var(--alim); text-underline-offset: 2px; }
 td.sig { color: var(--sig); } td.alim { color: var(--alim); }
 ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 70ch; }
 </style>
@@ -133,6 +134,21 @@ ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 
         <tr><td class="m">6</td><td>fil femelle-mâle</td><td class="m">capteur Trig</td><td class="sig">ordre de mesure</td></tr>
         <tr><td class="m">7</td><td>fil femelle-mâle</td><td class="m">capteur Echo</td><td class="sig">retour de l'écho</td></tr>
         <tr><td class="m">GND</td><td>fil femelle-mâle</td><td class="m">capteur GND</td><td class="alim">masse du capteur</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Documentation des composants</h2>
+    <div class="defile">
+    <table>
+      <thead><tr><th>Composant</th><th>Document</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Arduino Mega 2560</td><td><a href="https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf" target="_blank" rel="noopener">Datasheet (PDF)</a></td><td>Arduino</td></tr>
+        <tr><td>Arduino Mega 2560</td><td><a href="https://docs.arduino.cc/hardware/mega-2560/" target="_blank" rel="noopener">Page produit et brochage</a></td><td>Arduino</td></tr>
+        <tr><td>Capteur à ultrasons HC-SR04</td><td><a href="https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf" target="_blank" rel="noopener">Datasheet (PDF)</a></td><td>SparkFun</td></tr>
+        <tr><td>Servomoteur SG90</td><td><a href="https://towerpro.com.tw/product/sg90-7/" target="_blank" rel="noopener">Fiche produit et caractéristiques</a></td><td>Tower Pro (fabricant)</td></tr>
       </tbody>
     </table>
     </div>
